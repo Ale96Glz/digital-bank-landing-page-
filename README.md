@@ -1,75 +1,77 @@
-# React + TypeScript + Vite
+# Digital Bank Landing Page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Solución responsive al challenge [Digital Bank Landing Page](https://www.frontendmentor.io/challenges/digital-bank-landing-page-WaUhkoDN) de Frontend Mentor.
 
-Currently, two official plugins are available:
+El encargo es construir una landing lo más fiel posible al diseño, con un layout que funcione de móvil (375px) a desktop (1440px).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## El challenge
 
-## React Compiler
+Las personas usuarias deben poder:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Ver el layout óptimo según el tamaño de pantalla
+- Ver estados hover y focus en los elementos interactivos
+- Abrir y cerrar el menú de navegación en móvil
 
-## Expanding the ESLint configuration
+## Qué hicimos
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Header con nav de desktop, CTA y menú hamburguesa en pantallas pequeñas
+- Hero apilado en móvil y en dos columnas en desktop (texto a la izquierda, fondo e imagen de mockups a la derecha)
+- Features y últimos artículos como cards reutilizables
+- Footer en dos grupos: marca y links a la izquierda, CTA y copyright a la derecha
+- Tokens del style guide: Public Sans, cuerpo a 18px, azul / verde / cyan primarios y paleta neutra
+- Estados hover en botones, nav, links del footer y títulos de artículos
+- Refactor para que `App` solo componga la página: layouts para el marco, sections para el contenido y components para las piezas de UI
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Hecho con
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vite.dev/)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- Flexbox y CSS Grid con enfoque mobile-first
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Estructura del proyecto
 
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+src/
+  layouts/       Header, footer y marco principal
+  sections/      Hero, features, articles
+  components/    Button, Feature, Article
+  assets/        Imágenes e iconos del challenge
+  App.tsx        Composición de la página
 ```
+
+## Cómo empezar
+
+```bash
+npm install
+npm run dev
+```
+
+Abre la URL local que imprime Vite (normalmente `http://localhost:5173`).
+
+```bash
+npm run build    # build de producción
+npm run preview  # previsualizar el build
+npm run lint     # ESLint
+```
+
+## Style guide
+
+Anchos de diseño: **375px** (móvil) y **1440px** (desktop).
+
+| Token | Valor |
+| --- | --- |
+| Blue 950 | `hsl(233, 26%, 24%)` |
+| Green 500 | `hsl(136, 64%, 51%)` |
+| Cyan 400 | `hsl(192, 69%, 51%)` |
+| Gray 600 | `hsl(233, 8%, 62%)` |
+| Fuente | [Public Sans](https://fonts.google.com/specimen/Public+Sans) 300 / 400 / 700 |
+| Cuerpo | 18px |
+
+El detalle completo está en [`style-guide.md`](./style-guide.md).
+
+## Autor
+
+Alejandro González
+
+- Challenge: [Digital Bank Landing Page](https://www.frontendmentor.io/challenges/digital-bank-landing-page-WaUhkoDN)
