@@ -36,11 +36,11 @@ function App() {
             className={`${isMenuOpen ? 'flex' : 'hidden'} md:flex max-md:absolute max-md:inset-x-0 max-md:top-full max-md:z-20 max-md:mt-2 max-md:flex-col max-md:items-center max-md:gap-6 max-md:rounded-md max-md:bg-neutral-white max-md:px-6 max-md:py-8 max-md:shadow-lg`}
           >
             <ul className="flex flex-col items-center gap-6 text-lg font-normal text-primary-blue-950 md:flex-row md:gap-8 md:text-[14px] md:text-neutral-gray-600">
-              <li><a href="/" onClick={() => setIsMenuOpen(false)}>Home</a></li>
-              <li><a href="/about" onClick={() => setIsMenuOpen(false)}>About</a></li>
-              <li><a href="/contact" onClick={() => setIsMenuOpen(false)}>Contact</a></li>
-              <li><a href="/blog" onClick={() => setIsMenuOpen(false)}>Blog</a></li>
-              <li><a href="/login" onClick={() => setIsMenuOpen(false)}>Careers</a></li>
+              <li><a className="transition-colors duration-200 hover:text-primary-green-500" href="/" onClick={() => setIsMenuOpen(false)}>Home</a></li>
+              <li><a className="transition-colors duration-200 hover:text-primary-green-500" href="/about" onClick={() => setIsMenuOpen(false)}>About</a></li>
+              <li><a className="transition-colors duration-200 hover:text-primary-green-500" href="/contact" onClick={() => setIsMenuOpen(false)}>Contact</a></li>
+              <li><a className="transition-colors duration-200 hover:text-primary-green-500" href="/blog" onClick={() => setIsMenuOpen(false)}>Blog</a></li>
+              <li><a className="transition-colors duration-200 hover:text-primary-green-500" href="/login" onClick={() => setIsMenuOpen(false)}>Careers</a></li>
             </ul>
             <div className="md:hidden">
               <Button />
@@ -53,7 +53,7 @@ function App() {
 
           <button
             type="button"
-            className="md:hidden"
+            className="cursor-pointer md:hidden transition-opacity duration-200 hover:opacity-70"
             aria-expanded={isMenuOpen}
             aria-controls="primary-nav"
             aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -155,7 +155,7 @@ function App() {
             <div className="flex flex-col items-center gap-8 md:flex-row md:items-start md:gap-16 lg:gap-24">
               <div className="flex flex-col items-center gap-8 md:items-start">
                 <img src={logo_light} className="h-6 w-36" alt="Digitalbank" />
-                <ul id="social-media" className="flex flex-row items-center gap-4">
+                <ul id="social-media" className="flex flex-row items-center gap-4 [&_img]:transition-opacity [&_img]:duration-200 [&_a:hover_img]:opacity-70">
                   <li>
                     <a href="/" aria-label="Facebook">
                       <img src={icon_facebook} alt="" />
@@ -184,7 +184,7 @@ function App() {
                 </ul>
               </div>
 
-              <nav className="flex flex-col items-center gap-4 text-[15px] font-normal text-neutral-white md:flex-row md:items-start md:gap-16 lg:gap-20">
+              <nav className="flex flex-col items-center gap-4 text-[15px] font-normal text-neutral-white md:flex-row md:items-start md:gap-16 lg:gap-20 [&_a]:transition-colors [&_a]:duration-200 [&_a]:hover:text-primary-green-500">
                 <ul className="flex flex-col items-center gap-3 md:items-start">
                   <li><a href="/">About Us</a></li>
                   <li><a href="/">Contact</a></li>
