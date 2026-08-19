@@ -55,6 +55,19 @@ npm run preview  # previsualizar el build
 npm run lint     # ESLint
 ```
 
+## Despliegue
+
+El sitio se publica en GitHub Pages con Actions al hacer push a `main` (también se puede lanzar a mano desde la pestaña Actions).
+
+La primera vez hay que activar Pages en el repo:
+
+1. **Settings → Pages**
+2. **Source:** GitHub Actions
+
+La URL queda en: [https://ale96glz.github.io/digital-bank-landing-page-/](https://ale96glz.github.io/digital-bank-landing-page-/)
+
+En CI, Vite usa `base: '/digital-bank-landing-page-/'` para que los assets carguen bien. En local el `base` sigue siendo `/`.
+
 ## Style guide
 
 Anchos de diseño: **375px** (móvil) y **1440px** (desktop).
