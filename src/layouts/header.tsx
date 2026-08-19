@@ -4,13 +4,7 @@ import icon_hamburger from '../assets/images/icon-hamburger.svg'
 import icon_close from '../assets/images/icon-close.svg'
 import Button from '../components/button'
 
-const NAV_LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/login', label: 'Careers' },
-] as const
+const NAV_LINKS = ['Home', 'About', 'Contact', 'Blog', 'Careers'] as const
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -25,15 +19,15 @@ export default function Header() {
           className={`${isMenuOpen ? 'flex' : 'hidden'} max-md:absolute max-md:inset-x-0 max-md:top-full max-md:z-20 max-md:mt-2 max-md:flex-col max-md:items-center max-md:gap-6 max-md:rounded-md max-md:bg-neutral-white max-md:px-6 max-md:py-8 max-md:shadow-lg md:flex`}
         >
           <ul className="flex flex-col items-center gap-6 text-lg font-normal text-primary-blue-950 md:flex-row md:gap-8 md:text-[14px] md:text-neutral-gray-600">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  className="transition-colors duration-200 hover:text-primary-green-500"
-                  href={link.href}
+            {NAV_LINKS.map((label) => (
+              <li key={label}>
+                <button
+                  type="button"
+                  className="cursor-pointer border-0 bg-transparent p-0 font-[inherit] text-current transition-colors duration-200 hover:text-primary-green-500"
                   onClick={() => setIsMenuOpen(false)}
                 >
-                  {link.label}
-                </a>
+                  {label}
+                </button>
               </li>
             ))}
           </ul>
